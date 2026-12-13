@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using System;
+using Unity.VisualScripting;
+using UnityEngine;
 
 public class SoundManager : MonoBehaviour
 {
@@ -13,6 +15,7 @@ public class SoundManager : MonoBehaviour
     private void Awake()
     {
         SetSingleton();
+        PlayBGM(0);
     }
 
     private void SetSingleton()
@@ -24,5 +27,21 @@ public class SoundManager : MonoBehaviour
         }
         Instance = this;
         DontDestroyOnLoad(gameObject);
+    }
+    public void PlayBGM(int num)
+    {
+        _bgmSource.clip = _bgm[num];
+        _bgmSource.loop = true;
+        _bgmSource.Play();
+    }
+    public void StopBGM()
+    {
+        _bgmSource.Stop();
+    }
+    public void ResetBGM()
+    {
+        _bgmSource.clip = _bgm[0];
+        _bgmSource.loop = true;
+        _bgmSource.Play();
     }
 }

@@ -18,11 +18,13 @@ public class SceneChanger : MonoBehaviour
     public void EnterBattle()
     {
         SceneChange("BattleScene");
+        SoundManager.Instance.PlayBGM(2);
     }
     public void CloseBattleScene()
     {
         CloseScene?.Invoke();
         SceneManager.UnloadSceneAsync("BattleScene");
+        SoundManager.Instance.PlayBGM(1);
     }
     public void RestNode()
     {

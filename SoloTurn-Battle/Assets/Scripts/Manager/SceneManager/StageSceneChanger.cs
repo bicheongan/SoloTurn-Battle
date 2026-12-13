@@ -17,6 +17,7 @@ public class StageSceneChanger : MonoBehaviour
     }
     private IEnumerator BattleLoadDelay()
     {
+        SoundManager.Instance.PlayBGM(2);
         AsyncOperation op = SceneManager.LoadSceneAsync("BattleScene", LoadSceneMode.Additive);
         yield return op;
         _allObject.SetActive(false);
